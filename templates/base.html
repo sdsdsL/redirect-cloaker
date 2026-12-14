@@ -10,12 +10,21 @@
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
     <div class="container">
-        <a class="navbar-brand" href="/admin">🔗 Redirect Admin</a>
-        <div class="navbar-nav flex-row gap-3">
+        <a class="navbar-brand" href="/admin">🔗 NeforLink Admin</a>
+        <div class="navbar-nav flex-row gap-3 align-items-center">
             <a class="nav-link" href="/admin">Дашборд</a>
             <a class="nav-link" href="/admin/links">Ссылки</a>
             <a class="nav-link" href="/admin/clicks">Клики</a>
-            <a class="nav-link" href="/admin/settings">Настройки</a>
+            {% if user and user.role == 'admin' %}
+                <a class="nav-link" href="/admin/settings">Настройки</a>
+                <a class="nav-link" href="/admin/users">Пользователи</a>
+            {% endif %}
+            {% if user %}
+                <span class="navbar-text small ms-2">
+                    {{ user.username }}
+                    <span class="badge bg-{{ 'danger' if user.role == 'admin' else 'info' }}">{{ user.role }}</span>
+                </span>
+            {% endif %}
             <a class="nav-link text-warning" href="/logout">Выйти</a>
         </div>
     </div>
