@@ -1,0 +1,18 @@
+redirect-cloaker/
+├── app.py
+├── database.py
+├── cloaking.py
+├── auth.py
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+├── templates/
+│   ├── base.html
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── links.html
+│   ├── link_form.html
+│   ├── clicks.html
+│   └── settings.html
+└── static/
+    └── style.css

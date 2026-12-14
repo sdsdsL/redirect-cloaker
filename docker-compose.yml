@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ADMIN_PASSWORD: "change-me-to-strong-password"
+      SECRET_KEY: "change-me-to-random-hex"
+      DB_PATH: "/app/data/links.db"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
