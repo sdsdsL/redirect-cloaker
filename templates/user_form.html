@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Пользователь{% endblock %}
+{% block content %}
+<h1 class="mb-4">
+    {% if target and target.id %}Пользователь: {{ target.username }}{% else %}Новый пользователь{% endif %}
+</h1>
+
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+<div class="card"><div class="card-body">
+    <form method="post"
+          action="{% if target and target.id %}/admin/users/{{ target.id }}/edit{% else %}/admin/users/new{% endif %}">
+
+        {% if not target or not target.id %}
+        <div class="mb-3">
+            <label class="form-label">Логин</label>
+            <input type="text" name="username" class="form-control"
+                   value="{{ target.username if target else '' }}"
+                   required pattern="[a-zA-Z0-9_.\-]{3,32}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Пароль</label>
+            <input type="password" name="password" class="form-control" required minlength="8">
+            <small class="form-text text-muted">Минимум 8 символов</small>
+        </div>
+        {% else %}
+        <div class="mb-3">
+            <label class="form-label">Новый пароль (оставьте пустым, чтобы не менять)</label>
+            <input type="password" name="new_password" class="form-control" minlength="8">
+        </div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label class="form-label">Роль</label>
+            <select name="role" class="form-select">
+                {% for r in roles %}
+                    <option value="{{ r }}"
+                        {% if target and target.role == r %}selected{% endif %}>
+                        {{ r }} — {% if r == 'admin' %}полный доступ{% else %}управление ссылками и просмотр{% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if target and target.id %}
+        <div class="form-check mb-3">
+            <input type="checkbox" name="active" class="form-check-input" id="active"
+                   {% if target.active %}checked{% endif %}>
+            <label class="form-check-label" for="active">Активен (может входить)</label>
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="/admin/users" class="btn btn-secondary">Отмена</a>
+    </form>
+</div></div>
+{% endblock %}
