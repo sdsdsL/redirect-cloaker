@@ -1,11 +1,18 @@
 {% extends "base.html" %}
 {% block title %}Клики{% endblock %}
 {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    {% if link %}
+        <h1>Клики по ссылке <code>{{ link.slug }}</code></h1>
+    {% else %}
+        <h1>Последние клики</h1>
+    {% endif %}
+    <a href="/admin/export/clicks.csv{% if link %}?link_id={{ link.id }}{% endif %}"
+       class="btn btn-outline-secondary">📥 Экспорт CSV</a>
+</div>
+
 {% if link %}
-    <h1>Клики по ссылке <code>{{ link.slug }}</code></h1>
     <p class="text-muted">Всего: {{ link.clicks }} · <a href="/admin/links">← к списку</a></p>
-{% else %}
-    <h1>Последние клики</h1>
 {% endif %}
 
 <div class="card"><div class="card-body p-0"><table class="table table-sm mb-0">
