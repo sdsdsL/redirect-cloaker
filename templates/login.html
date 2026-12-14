@@ -9,12 +9,16 @@
 <div class="container" style="max-width:400px;margin-top:100px;">
     <div class="card shadow">
         <div class="card-body">
-            <h3 class="mb-3 text-center">🔗 Redirect Admin</h3>
+            <h3 class="mb-3 text-center">🔗 NeforLink Admin</h3>
             {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
             <form method="post" action="/login">
                 <div class="mb-3">
+                    <label class="form-label">Логин</label>
+                    <input type="text" name="username" class="form-control" autofocus required>
+                </div>
+                <div class="mb-3">
                     <label class="form-label">Пароль</label>
-                    <input type="password" name="password" class="form-control" autofocus required>
+                    <input type="password" name="password" class="form-control" required>
                 </div>
                 <button type="submit" class="btn btn-primary w-100">Войти</button>
             </form>
