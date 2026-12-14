@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Ссылка{% endblock %}
+{% block content %}
+<h1 class="mb-4">{% if link and link.id %}Редактировать ссылку{% else %}Новая ссылка{% endif %}</h1>
+
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+<div class="card"><div class="card-body">
+    <form method="post"
+          action="{% if link and link.id %}/admin/links/{{ link.id }}/edit{% else %}/admin/links/new{% endif %}">
+        <div class="mb-3">
+            <label class="form-label">Slug</label>
+            <input type="text" name="slug" class="form-control"
+                   value="{{ link.slug if link else '' }}" required
+                   pattern="[a-zA-Z0-9_\-]+" maxlength="64">
+            <small class="form-text text-muted">Пример: <code>promo</code> → <code>https://your-domain/r/promo</code></small>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Целевой URL</label>
+            <input type="url" name="target_url" class="form-control"
+                   value="{{ link.target_url if link else '' }}" required
+                   placeholder="https://t.me/your_bot">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Название (для себя)</label>
+            <input type="text" name="name" class="form-control"
+                   value="{{ link.name if link else '' }}">
+        </div>
+        <div class="form-check mb-3">
+            <input type="checkbox" name="active" class="form-check-input" id="active"
+                   {% if not link or link.active %}checked{% endif %}>
+            <label class="form-check-label" for="active">Активна</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="/admin/links" class="btn btn-secondary">Отмена</a>
+    </form>
+</div></div>
+{% endblock %}

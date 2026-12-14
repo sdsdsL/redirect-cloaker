@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Admin{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/admin">🔗 Redirect Admin</a>
+        <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link" href="/admin">Дашборд</a>
+            <a class="nav-link" href="/admin/links">Ссылки</a>
+            <a class="nav-link" href="/admin/clicks">Клики</a>
+            <a class="nav-link" href="/admin/settings">Настройки</a>
+            <a class="nav-link text-warning" href="/logout">Выйти</a>
+        </div>
+    </div>
+</nav>
+<div class="container pb-5">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

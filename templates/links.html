@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Ссылки{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Ссылки</h1>
+    <a href="/admin/links/new" class="btn btn-primary">+ Новая ссылка</a>
+</div>
+
+<div class="card"><div class="card-body p-0"><table class="table mb-0">
+    <thead><tr>
+        <th>Slug</th><th>Название</th><th>Целевой URL</th>
+        <th>Клики</th><th>Активна</th><th>Действия</th>
+    </tr></thead>
+    <tbody>
+    {% for link in links %}
+        <tr>
+            <td><code>{{ link.slug }}</code></td>
+            <td>{{ link.name or '—' }}</td>
+            <td><a href="{{ link.target_url }}" target="_blank"
+                   class="text-truncate d-inline-block" style="max-width:300px;">{{ link.target_url }}</a></td>
+            <td><a href="/admin/links/{{ link.id }}/clicks">{{ link.clicks }}</a></td>
+            <td>{% if link.active %}<span class="badge bg-success">да</span>
+                {% else %}<span class="badge bg-secondary">нет</span>{% endif %}</td>
+            <td>
+                <div class="btn-group btn-group-sm">
+                    <a href="/admin/links/{{ link.id }}/edit" class="btn btn-outline-primary">✏️</a>
+                    <button class="btn btn-outline-secondary"
+                            onclick="copyUrl('{{ base_url }}/r/{{ link.slug }}')">📋</button>
+                    <button class="btn btn-outline-danger"
+                            onclick="if(confirm('Удалить {{ link.slug }}?')) document.getElementById('del-{{ link.id }}').submit()">🗑️</button>
+                </div>
+                <form id="del-{{ link.id }}" method="post"
+                      action="/admin/links/{{ link.id }}/delete" style="display:none;"></form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">
+            Ссылок пока нет. <a href="/admin/links/new">Создать первую</a>
+        </td></tr>
+    {% endfor %}
+    </tbody>
+</table></div></div>
+
+<script>
+function copyUrl(url) {
+    navigator.clipboard.writeText(url).then(() => alert('Скопировано:\n' + url));
+}
+</script>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Дашборд{% endblock %}
+{% block content %}
+<h1 class="mb-4">Дашборд</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card text-center border-primary">
+        <div class="card-body"><h2 class="text-primary">{{ stats.total_links }}</h2>
+        <small class="text-muted">Всего ссылок</small></div></div></div>
+    <div class="col-md-3"><div class="card text-center border-success">
+        <div class="card-body"><h2 class="text-success">{{ stats.total_clicks }}</h2>
+        <small class="text-muted">Всего кликов</small></div></div></div>
+    <div class="col-md-3"><div class="card text-center border-warning">
+        <div class="card-body"><h2 class="text-warning">{{ stats.cloaked_clicks }}</h2>
+        <small class="text-muted">Отсечено (боты)</small></div></div></div>
+    <div class="col-md-3"><div class="card text-center border-info">
+        <div class="card-body"><h2 class="text-info">{{ stats.real_clicks }}</h2>
+        <small class="text-muted">Реальные клики</small></div></div></div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <span>Последние ссылки</span>
+                <a href="/admin/links/new" class="btn btn-sm btn-primary">+ Новая</a>
+            </div>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Slug</th><th>Название</th><th>Клики</th></tr></thead>
+                <tbody>
+                {% for link in links %}
+                    <tr>
+                        <td><a href="/admin/links/{{ link.id }}/clicks">{{ link.slug }}</a></td>
+                        <td>{{ link.name or '—' }}</td>
+                        <td>{{ link.clicks }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="3" class="text-center text-muted">Ссылок пока нет</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <span>Последние клики</span>
+                <a href="/admin/clicks" class="btn btn-sm btn-outline-secondary">Все</a>
+            </div>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Время</th><th>Slug</th><th>Статус</th><th>IP</th></tr></thead>
+                <tbody>
+                {% for c in recent_clicks %}
+                    <tr>
+                        <td><small>{{ c.created_at[:19] }}</small></td>
+                        <td>{{ c.slug }}</td>
+                        <td>{% if c.cloaked %}<span class="badge bg-warning">cloaked</span>
+                            {% else %}<span class="badge bg-success">redirect</span>{% endif %}</td>
+                        <td><small>{{ c.ip }}</small></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="4" class="text-center text-muted">Кликов пока нет</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
