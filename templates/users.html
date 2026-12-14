@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Пользователи</h1>
+    <a href="/admin/users/new" class="btn btn-primary">+ Новый пользователь</a>
+</div>
+
+<div class="card"><div class="card-body p-0"><table class="table mb-0">
+    <thead><tr>
+        <th>ID</th><th>Логин</th><th>Роль</th><th>Активен</th><th>Создан</th><th></th>
+    </tr></thead>
+    <tbody>
+    {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td><strong>{{ u.username }}</strong>
+                {% if u.id == user.id %}<span class="badge bg-secondary">это вы</span>{% endif %}</td>
+            <td><span class="badge bg-{{ 'danger' if u.role == 'admin' else 'info' }}">{{ u.role }}</span></td>
+            <td>{% if u.active %}<span class="badge bg-success">да</span>
+                {% else %}<span class="badge bg-secondary">нет</span>{% endif %}</td>
+            <td><small>{{ u.created_at[:19] }}</small></td>
+            <td>
+                <div class="btn-group btn-group-sm">
+                    <a href="/admin/users/{{ u.id }}/edit" class="btn btn-outline-primary">✏️</a>
+                    {% if u.id != user.id %}
+                    <button class="btn btn-outline-danger"
+                            onclick="if(confirm('Удалить {{ u.username }}?')) document.getElementById('del-{{ u.id }}').submit()">🗑️</button>
+                    {% endif %}
+                </div>
+                <form id="del-{{ u.id }}" method="post"
+                      action="/admin/users/{{ u.id }}/delete" style="display:none;"></form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table></div></div>
+{% endblock %}
